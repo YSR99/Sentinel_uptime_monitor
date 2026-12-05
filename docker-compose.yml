@@ -43,7 +43,7 @@ services:
 
   worker:
     build: .
-    command: python app/worker.py
+    command: celery -A app.workers.celery_app worker -B --loglevel=info
 
     env_file:
       - .env
