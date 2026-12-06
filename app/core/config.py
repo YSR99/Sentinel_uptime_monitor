@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int
     DEBUG: bool
     ENVIRONMENT: str
+    redis_url: str
 
     class Config:
         env_file = ".env"
