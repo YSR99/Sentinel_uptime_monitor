@@ -1,10 +1,8 @@
-import os
 from celery import Celery
+from app.core.config import settings
 
-REDIS_URL = os.getenv(
-    "REDIS_URL",
-    "redis://localhost:6379/0"
-)
+
+REDIS_URL = settings.REDIS_URL
 
 celery = Celery(
     "sentinel",
@@ -25,4 +23,4 @@ celery.conf.beat_schedule = {
 
 
 import app.workers.tasks
-import app.workers.beat_tasks
+import app.workers.beat_tasks 

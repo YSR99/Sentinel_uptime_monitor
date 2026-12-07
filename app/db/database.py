@@ -14,13 +14,7 @@ SessionLocal = sessionmaker(autoflush=False, autocommit = False , bind = engine 
 
 Base  = declarative_base()
 
-try:
-    connection = engine.connect()
-    print ("Connected Successfully_")
-    connection.close()
 
-except Exception as e :
-    print(e)
 
 
 async def get_db():
