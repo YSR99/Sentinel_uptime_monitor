@@ -1,16 +1,13 @@
 import smtplib
 from email.message import EmailMessage
-from dotenv import load_dotenv
-import os
-
-load_dotenv()
-EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
-EMAIL_USER = os.getenv("EMAIL_USER")
+from app.core.config import settings
 import logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
+
+EMAIL_PASSWORD = settings.EMAIL_PASSWORD
+EMAIL_USER = settings.EMAIL_USER
+
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -26,8 +23,7 @@ class EmailService:
         msg["To"] = recipient
 
         msg.set_content(message)
-        if not EMAIL_USER or not EMAIL_PASSWORD:
-            raise ValueError("Email credentials not configured")
+        
         try:
             with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
               smtp.login(EMAIL_USER, EMAIL_PASSWORD)
@@ -43,7 +39,6 @@ class EmailService:
 
 
 if __name__ == "__main__":
-    if __name__ == "__main__":
         EmailService.send_email(
             message="Website is down",
             subject="Monitor Alert",
