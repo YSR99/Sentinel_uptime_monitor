@@ -16,7 +16,6 @@ def root():
         "status": "healthy",
         "documentation": "/docs"
     }
-print(Base.metadata.tables.keys())
 
 Base.metadata.create_all(bind = engine)
 app.include_router(auth_router, prefix= "/v1")

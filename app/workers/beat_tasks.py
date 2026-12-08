@@ -1,7 +1,9 @@
 from celery import shared_task
+import logging
 
 from app.db.database import SessionLocal
 from app.services.scheduler_service import scan_due_monitors
+logger = logging.getLogger(__name__)
 
 
 @shared_task
@@ -13,7 +15,7 @@ def scan_monitors_task():
 
         scheduled_count = scan_due_monitors(db)
 
-        print(f"Scheduled {scheduled_count} monitors")
+        logger.info(f"Scheduled {scheduled_count} monitors")
 
     finally:
 

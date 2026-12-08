@@ -166,11 +166,9 @@ Time:
         db.add(new_result)
 
         db.flush()
-        print("FLUSH OK")
-
+        logger.debug(f"Monitor {monitor.id}: result flushed")
         db.commit()
-        print("COMMIT OK")
-
+        logger.debug(f"Monitor {monitor.id}: changes committed")
         logger.info(
             f"Monitor {monitor.id} status {new_status}"
         )
