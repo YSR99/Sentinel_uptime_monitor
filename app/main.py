@@ -17,7 +17,6 @@ def root():
         "documentation": "/docs"
     }
 
-Base.metadata.create_all(bind = engine)
 app.include_router(auth_router, prefix= "/v1")
 app.include_router(monitor_router  , prefix= "/v1")
 app.include_router(health_router , prefix= "/v1")
