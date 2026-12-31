@@ -86,8 +86,7 @@ def run_monitor_check(db, monitor_id):
         previous_status = monitor.current_status
         new_status = "UP" if result["is_up"] else "DOWN"
 
-        # Create incident when website goes down
-        if previous_status == "UP" and new_status == "DOWN":
+        if previous_status in ("UP", "UNKNOWN") and new_status == "DOWN":
             incident = Incident(
                 monitor_id=monitor.id,
                 reason=result.get("error")
@@ -115,7 +114,6 @@ Time:
 """,
             )
 
-        # Resolve incident when website recovers
         if previous_status == "DOWN" and new_status == "UP":
             incident = (
                 db.query(Incident)
